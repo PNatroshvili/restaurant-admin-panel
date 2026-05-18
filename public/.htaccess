@@ -1,0 +1,14 @@
+Options -Indexes
+RewriteEngine On
+
+# Serve existing files/directories as-is
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Try path.html (e.g. /login → login.html, /dashboard/users → dashboard/users.html)
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ /$1.html [L]
+
+# Fallback to index.html for client-side routing
+RewriteRule ^ /index.html [L]
