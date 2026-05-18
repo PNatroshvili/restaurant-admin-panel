@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/skupge/rest.skup.ge
+    - npm install
+    - npm run build
+    - /bin/cp -rfp out/. $DEPLOYPATH
