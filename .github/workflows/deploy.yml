@@ -31,4 +31,4 @@ jobs:
 
       - name: Deploy to web root
         run: |
-          rsync -avz -e "ssh -p ${{ secrets.SSH_PORT }}" --delete out/ ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/skupge/rest.skup.ge/
+          rsync -avz -e "ssh -p 2222" --delete out/ ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:/home/skupge/rest.skup.ge/
