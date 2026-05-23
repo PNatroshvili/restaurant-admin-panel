@@ -74,6 +74,20 @@ export const notificationsApi = {
   sendUser: (userId: string, title: string, body: string) => api.post(`/admin/notifications/send-user/${userId}`, { title, body }),
 };
 
+export const collectionsApi = {
+  getAll: () => api.get('/admin/collections'),
+  create: (data: Record<string, any>) => api.post('/admin/collections', data),
+  update: (id: string, data: Record<string, any>) => api.patch(`/admin/collections/${id}`, data),
+  delete: (id: string) => api.delete(`/admin/collections/${id}`),
+  reorder: (orders: { id: string; sortOrder: number }[]) => api.patch('/admin/collections/reorder', { orders }),
+};
+
+export const homeSectionsApi = {
+  getAll: () => api.get('/admin/home-sections'),
+  toggle: (key: string) => api.patch(`/admin/home-sections/${key}/toggle`),
+  reorder: (orders: { sectionKey: string; sortOrder: number }[]) => api.patch('/admin/home-sections/reorder', { orders }),
+};
+
 export const mailApi = {
   getRecipients: () => api.get('/admin/mail/recipients'),
   getCampaigns: () => api.get('/admin/mail/campaigns'),

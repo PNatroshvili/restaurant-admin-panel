@@ -13,6 +13,7 @@ const NAV = [
   { href: '/dashboard/cuisines',       emoji: '🍽️', label: 'სამზარეულო' },
   { href: '/dashboard/notifications',  emoji: '🔔', label: 'შეტყობინებები' },
   { href: '/dashboard/mailing',        emoji: '✉️', label: 'Mailing' },
+  { href: '/dashboard/home',           emoji: '🏡', label: 'Home Config' },
 ];
 
 export default function Sidebar() {
